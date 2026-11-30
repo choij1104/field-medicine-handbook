@@ -111,3 +111,7 @@ nav.tabs button.on{color:var(--signal)}
   .printcard{page-break-after:always}
 }
 .modal{background:rgba(0,0,0,.45);display:grid;place-items:center}.modal .inner{max-width:420px;width:100%}
+.src .refs{white-space:normal;overflow-wrap:anywhere}
+.kitrow{grid-template-columns:44px minmax(0,1fr) 140px}
+@media (max-width:400px){.kitrow{grid-template-columns:44px minmax(0,1fr)}.kitrow input[type=date]{grid-column:2}}
+main{overflow-wrap:break-word}
