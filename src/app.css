@@ -110,3 +110,4 @@ nav.tabs button.on{color:var(--signal)}
   .cardx{break-inside:avoid;border-color:#000;border-left-width:4px}
   .printcard{page-break-after:always}
 }
+.modal{background:rgba(0,0,0,.45);display:grid;place-items:center}.modal .inner{max-width:420px;width:100%}

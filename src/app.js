@@ -35,6 +35,34 @@
     setTimeout(function () { t.remove(); }, 1800);
   }
 
+  function ask(msg, opts) {
+    opts = opts || {};
+    return new Promise(function (res) {
+      var g = document.createElement("div"); g.className = "gate modal";
+      g.innerHTML = '<div class="inner panel"><p style="font-weight:650;margin-top:0">' + esc(msg) + "</p>" +
+        (opts.input ? '<div class="field"><input id="askin" maxlength="40" placeholder="' + esc(opts.input) + '"></div>' : "") +
+        '<div class="cardfoot"><button class="btn ' + (opts.danger ? "signal" : "solid") + '" id="askok">' + esc(opts.ok || "OK") + '</button><button class="btn" id="askno">Cancel</button></div></div>';
+      document.body.appendChild(g);
+      var inp = g.querySelector("#askin"); if (inp) inp.focus();
+      function done(v) { g.remove(); res(v); }
+      g.querySelector("#askok").onclick = function () { done(inp ? inp.value.trim() : true); };
+      g.querySelector("#askno").onclick = function () { done(null); };
+    });
+  }
+  var NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  var CAN_PRINT = !NATIVE && window.self === window.top;
+  function shareText(title, txt) {
+    if (navigator.share) { navigator.share({ title: title, text: txt }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast("Copied"); }, function () { toast("Copy not available"); });
+  }
+  function cardPlain(c) {
+    var L = [c.title.toUpperCase() + " (Field Medicine Handbook, ch " + c.chapter.num + ")"];
+    [["look", "RECOGNIZE"], ["call", "CALL"], ["steps", "DO"], ["avoid", "AVOID"]].forEach(function (k) {
+      if (c[k[0]].length) { L.push(k[1]); c[k[0]].forEach(function (i, n) { L.push((k[0] === "steps" ? (n + 1) + ". " : "- ") + i[0] + " [" + i[1].join("; ") + "]"); }); }
+    });
+    return L.join("\n");
+  }
+
   /* ---------- routing ---------- */
   var view = { tab: "book", chapter: null, card: null, q: "" };
   var main = $("#main");
@@ -115,7 +143,7 @@
     if (c.steps.length) h += '<div class="sec do">Do</div>' + list(c.steps, "ol", "steps");
     if (c.avoid.length) h += '<div class="sec no">Avoid</div>' + list(c.avoid, "ul", "plain nobox");
     if (c.log) h += '<p class="logtip">' + esc(c.log) + "</p>";
-    h += '<div class="cardfoot"><button class="btn small" data-logcard="' + c.id + '">Log this in Care Log</button><button class="btn small" data-print="' + c.id + '">Print card</button></div></article>';
+    h += '<div class="cardfoot"><button class="btn small" data-logcard="' + c.id + '">Log this in Care Log</button><button class="btn small" data-sharecard="' + c.id + '">Share card</button></div></article>';
     return h;
   }
   function wireCards() {
@@ -129,7 +157,7 @@
     main.querySelectorAll("[data-logcard]").forEach(function (b) {
       b.onclick = function () { pendingNote = "Followed card: " + CARDS[b.dataset.logcard].title; go({ tab: "log" }); };
     });
-    main.querySelectorAll("[data-print]").forEach(function (b) { b.onclick = function () { printCards([b.dataset.print]); }; });
+    main.querySelectorAll("[data-sharecard]").forEach(function (b) { b.onclick = function () { shareText(CARDS[b.dataset.sharecard].title, cardPlain(CARDS[b.dataset.sharecard])); }; });
   }
   function remember(id) {
     mem.recent = [id].concat(mem.recent.filter(function (x) { return x !== id; })).slice(0, 8); save();
@@ -146,11 +174,13 @@
     }
     h += '<div class="part">Starred</div>' + rows(mem.stars);
     h += '<div class="part">Recently opened</div>' + rows(mem.recent);
-    h += '<div class="cardfoot"><button class="btn" id="printstar">Print starred cards</button><button class="btn" id="printall">Print all cards</button></div>';
+    if (CAN_PRINT) h += '<div class="cardfoot"><button class="btn" id="printstar">Print starred cards</button><button class="btn" id="printall">Print all cards</button></div>';
     main.innerHTML = h;
     main.querySelectorAll("[data-card]").forEach(function (b) { b.onclick = function () { openCard(b.dataset.card); }; });
-    $("#printstar").onclick = function () { if (!mem.stars.length) return toast("Star a card first"); printCards(mem.stars); };
-    $("#printall").onclick = function () { printCards(Object.keys(CARDS)); };
+    if (CAN_PRINT) {
+      $("#printstar").onclick = function () { if (!mem.stars.length) return toast("Star a card first"); printCards(mem.stars); };
+      $("#printall").onclick = function () { printCards(Object.keys(CARDS)); };
+    }
   }
   function printCards(ids) {
     var prev = main.innerHTML;
@@ -188,7 +218,7 @@
       '<div class="field"><label for="avpu">Alertness</label><select id="avpu"><option value="">—</option><option>Alert</option><option>Responds to voice</option><option>Responds to pain only</option><option>Unresponsive</option></select></div></div>' +
       '<div class="field" style="margin-top:10px"><label for="note">Details</label><textarea id="note" placeholder="What you saw, what you did, product name and amount exactly as written on the label…">' + esc(pendingNote) + "</textarea></div>" +
       '<div class="cardfoot"><button class="btn solid" id="addev">Add to log</button></div></div>';
-    h += '<div class="cardfoot noprint"><button class="btn" id="share">Share / copy for responders</button><button class="btn" id="printlog">Print log</button><button class="btn" id="delp">Remove person</button></div>';
+    h += '<div class="cardfoot noprint"><button class="btn" id="share">Share / copy for responders</button>' + (CAN_PRINT ? '<button class="btn" id="printlog">Print log</button>' : '') + '<button class="btn" id="delp">Remove person</button></div>';
     h += timelineHTML(p);
     main.innerHTML = h;
     pendingNote = "";
@@ -212,9 +242,10 @@
   function wireLog() {
     main.querySelectorAll("[data-person]").forEach(function (b) { b.onclick = function () { activePerson = b.dataset.person; render(); }; });
     $("#addp").onclick = function () {
-      var name = prompt("Name or label (for example: Dad, Neighbor, Patient 1)");
-      if (!name) return;
-      var p = { id: uid(), name: name.slice(0, 40), events: [] }; mem.people.push(p); activePerson = p.id; save(); render();
+      ask("Who is this log for?", { input: "Dad, Neighbor, Patient 1", ok: "Add" }).then(function (name) {
+        if (!name) return;
+        var p = { id: uid(), name: name.slice(0, 40), events: [] }; mem.people.push(p); activePerson = p.id; save(); render();
+      });
     };
     var add = $("#addev");
     if (!add) return;
@@ -234,13 +265,13 @@
     };
     main.querySelectorAll("[data-del]").forEach(function (b) {
       b.onclick = function () {
-        if (!confirm("Delete this entry?")) return;
-        var p = person(); p.events = p.events.filter(function (e) { return e.id !== b.dataset.del; }); save(); render();
+        ask("Delete this entry?", { ok: "Delete", danger: true }).then(function (y) { if (!y) return;
+          var p = person(); p.events = p.events.filter(function (e) { return e.id !== b.dataset.del; }); save(); render(); });
       };
     });
     $("#delp").onclick = function () {
-      if (!confirm("Remove this person and their whole log from this device?")) return;
-      mem.people = mem.people.filter(function (x) { return x.id !== activePerson; }); activePerson = null; save(); render();
+      ask("Remove this person and their whole log from this device?", { ok: "Remove", danger: true }).then(function (y) { if (!y) return;
+        mem.people = mem.people.filter(function (x) { return x.id !== activePerson; }); activePerson = null; save(); render(); });
     };
     $("#share").onclick = function () {
       var p = person(), lines = ["CARE LOG: " + p.name];
@@ -248,10 +279,9 @@
         lines.push(dayLabel(e.t) + " " + stamp(e.t) + "  " + evName(e.k) + (e.v ? " — " + e.v : "") + (e.n ? " — " + e.n : ""));
       });
       var txt = lines.join("\n");
-      if (navigator.share) { navigator.share({ title: "Care Log", text: txt }).catch(function () {}); }
-      else if (navigator.clipboard) { navigator.clipboard.writeText(txt).then(function () { toast("Copied"); }, function () { toast("Copy failed"); }); }
+      shareText("Care Log", txt);
     };
-    $("#printlog").onclick = function () { window.print(); };
+    if ($("#printlog")) $("#printlog").onclick = function () { window.print(); };
   }
 
   /* ---------- kit ---------- */
@@ -293,8 +323,8 @@
       '<div class="part">App</div><p>Version ' + esc(D.version) + "<br>HAKOYA LLC dba Auravyx Systems</p>" +
       '<div class="cardfoot"><button class="btn" id="wipe">Erase all data on this device</button></div>';
     $("#wipe").onclick = function () {
-      if (!confirm("Erase Care Log, Kit and saved cards from this device?")) return;
-      mem = { accepted: true, stars: [], recent: [], people: [], kit: {} }; save(); toast("Erased"); render();
+      ask("Erase Care Log, Kit and saved cards from this device?", { ok: "Erase", danger: true }).then(function (y) { if (!y) return;
+        mem = { accepted: true, stars: [], recent: [], people: [], kit: {} }; save(); toast("Erased"); render(); });
     };
   }
 
@@ -318,7 +348,7 @@
   document.querySelectorAll("nav.tabs button").forEach(function (b) {
     b.onclick = function () { go({ tab: b.dataset.tab, chapter: null, card: null, q: "" }); };
   });
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
+  if (!NATIVE && "serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("sw.js").catch(function () {});
   }
   net(); render(); gate();
