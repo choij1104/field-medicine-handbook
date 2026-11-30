@@ -1,0 +1,58 @@
+[
+  {
+    "id": "FA24",
+    "short": "AHA/Red Cross First Aid Guidelines 2024",
+    "citation": "Hewett Brumberg EK, Douma MJ, Alibertis K, et al. 2024 American Heart Association and American Red Cross Guidelines for First Aid. Circulation. 2024. doi:10.1161/CIR.0000000000001281",
+    "url": "https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "BLS25",
+    "short": "AHA 2025 Adult Basic Life Support",
+    "citation": "American Heart Association. 2025 Guidelines for CPR and Emergency Cardiovascular Care, Part 7: Adult Basic Life Support. Circulation. 2025.",
+    "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "STB",
+    "short": "ACS STOP THE BLEED booklet",
+    "citation": "American College of Surgeons. Save a Life: What Everyone Should Know to Stop Bleeding After an Injury. ACS STOP THE BLEED; 2017.",
+    "url": "https://www.stopthebleed.org/",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "CDC-CO",
+    "short": "CDC Carbon Monoxide Poisoning Basics",
+    "citation": "Centers for Disease Control and Prevention. Carbon Monoxide Poisoning Basics and Clinical Guidance for Carbon Monoxide Poisoning Following Disasters and Severe Weather.",
+    "url": "https://www.cdc.gov/carbon-monoxide/",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "CDC-HEAT",
+    "short": "CDC Heat-Related Illness",
+    "citation": "Centers for Disease Control and Prevention. Heat-Related Illnesses: What to Look For, What to Do (poster) and NIOSH Heat-related Illnesses.",
+    "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "CDC-COLD",
+    "short": "CDC Hypothermia and Frostbite",
+    "citation": "Centers for Disease Control and Prevention. Preventing Hypothermia; Preventing Frostbite.",
+    "url": "https://www.cdc.gov/winter-weather/prevention/index.html",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "CDC-TBI",
+    "short": "CDC Concussion Danger Signs",
+    "citation": "Centers for Disease Control and Prevention. Symptoms of Mild TBI and Concussion: Danger Signs in Adults.",
+    "url": "https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "HRSA-PH",
+    "short": "HRSA Poison Help line",
+    "citation": "Health Resources and Services Administration. Poison Help: 1-800-222-1222.",
+    "url": "https://poisonhelp.hrsa.gov/",
+    "checked": "2026-11-29"
+  }
+]

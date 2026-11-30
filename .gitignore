@@ -1,0 +1,9 @@
+node_modules/
+ios/
+android/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.p8
+.DS_Store

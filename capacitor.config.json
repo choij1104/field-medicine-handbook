@@ -1,0 +1,7 @@
+{
+  "appId": "com.hakoyallc.fieldmedicine",
+  "appName": "Field Medicine",
+  "webDir": "www",
+  "ios": { "contentInset": "never" },
+  "android": { "allowMixedContent": false }
+}

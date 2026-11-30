@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2933">
+<meta name="description" content="Field Medicine Handbook: evidence-based first aid for emergencies when help is delayed. Works offline.">
+<title>Field Medicine Handbook</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>:root{
+  --paper:#f3eee3;--card:#fbf8f1;--ink:#1f2933;--muted:#5f6b76;--rule:#d9d1bf;
+  --signal:#c2410c;--signal-soft:#fde8dc;--go:#2f6b4f;--go-soft:#e2efe7;--warn:#9a6700;--warn-soft:#fbf0d0;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#171a1d;--card:#20252a;--ink:#ece7dc;--muted:#a3aab1;--rule:#353c43;
+  --signal:#f97316;--signal-soft:#3a2414;--go:#6fc59a;--go-soft:#1c3328;--warn:#e7b84a;--warn-soft:#3a3016;}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--sans);-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.app{min-height:100vh;padding:calc(var(--safe-t) + 0px) 0 calc(var(--safe-b) + 78px)}
+/* top: call strip */
+.strip{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper);display:flex;gap:8px;padding:calc(var(--safe-t) + 8px) 14px 8px;align-items:center}
+.strip .brand{font:600 15px/1.2 var(--serif);letter-spacing:.02em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px}
+.strip .c911{background:var(--signal);color:#fff}
+.strip .cph{border:1.5px solid rgba(255,255,255,.55)}
+.offline{font:12px var(--mono);opacity:.75;padding:0 4px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 24px}
+h1{font:700 28px/1.15 var(--serif);margin:6px 0 4px}
+h2{font:700 21px/1.2 var(--serif);margin:0}
+.sub{color:var(--muted);margin:0 0 14px}
+.search{width:100%;min-height:48px;border:1.5px solid var(--rule);background:var(--card);border-radius:12px;padding:0 14px;margin:6px 0 16px}
+/* chapter index: numbered ledger, not tiles */
+.part{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.ledger{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.ledger li{border-bottom:1px solid var(--rule)}
+.ledger button{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:baseline;width:100%;min-height:60px;padding:12px 2px;background:none;border:0;text-align:left}
+.ledger .n{font:700 22px var(--serif);color:var(--signal)}
+.ledger .t{font-weight:650}
+.ledger .l{display:block;color:var(--muted);font-size:14px;font-weight:400}
+.ledger .arrow{color:var(--muted)}
+/* card */
+.back{min-height:44px;background:none;border:0;padding:0;color:var(--muted);font-weight:600}
+.cardx{background:var(--card);border:1px solid var(--rule);border-left:6px solid var(--signal);border-radius:4px 14px 14px 4px;padding:16px 16px 10px;margin:14px 0}
+.cardhead{display:flex;gap:10px;align-items:flex-start}
+.cardhead h2{flex:1}
+.star{min-width:44px;min-height:44px;border:0;background:none;font-size:22px;color:var(--muted)}
+.star.on{color:var(--warn)}
+.sec{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:14px 0 6px}
+.sec.call{color:var(--signal)} .sec.do{color:var(--go)} .sec.no{color:var(--warn)} .sec.look{color:var(--muted)}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:8px;padding:8px 0;border-bottom:1px dashed var(--rule)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);font:700 15px var(--mono);background:var(--go-soft);color:var(--go);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{padding:3px 0}
+.callbox{background:var(--signal-soft);border-radius:10px;padding:8px 12px}
+.callbox p{margin:4px 0;font-weight:600}
+.nobox li{color:var(--ink)}
+.refs{font:12px var(--mono);color:var(--muted);margin-left:4px;white-space:nowrap}
+.logtip{font-size:14px;color:var(--muted);font-style:italic}
+.cardfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:none;font-weight:650}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.signal{background:var(--signal);border-color:var(--signal);color:#fff}
+.btn.small{min-height:44px;padding:0 12px;font-size:15px}
+/* tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:var(--safe-b)}
+nav.tabs button{min-height:62px;border:0;background:none;font:600 12px var(--sans);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button.on{color:var(--signal)}
+/* care log */
+.people{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--rule);background:var(--card);white-space:nowrap;font-weight:600}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.grid2>*{min-width:0}
+.field label{display:block;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;min-height:48px;border:1.5px solid var(--rule);border-radius:10px;background:var(--card);padding:8px 12px}
+.field textarea{min-height:80px}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin:12px 0}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.timeline{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule);margin-left:8px}
+.timeline li{position:relative;padding:8px 0 10px 16px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--ink)}
+.timeline li.ev-tq::before,.timeline li.ev-bleed::before{border-color:var(--signal);background:var(--signal)}
+.timeline .when{font:12px var(--mono);color:var(--muted)}
+.timeline .what{font-weight:600}
+.timeline .del{float:right;min-width:44px;min-height:44px;border:0;background:none;color:var(--muted)}
+.day{font:700 13px var(--mono);margin:14px 0 2px;color:var(--signal)}
+.empty{color:var(--muted);font-style:italic}
+/* kit */
+.kitrow{display:grid;grid-template-columns:44px 1fr 150px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.kitrow input[type=checkbox]{width:26px;height:26px;accent-color:var(--go)}
+.kitrow input[type=date]{min-height:44px;border:1.5px solid var(--rule);border-radius:8px;background:var(--card);padding:0 6px;width:100%}
+.kitrow .nm{font-weight:600}
+.kitrow .for{display:block;font-size:13px;color:var(--muted)}
+.badge{display:inline-block;font:700 11px var(--mono);padding:2px 6px;border-radius:6px;margin-left:6px}
+.badge.exp{background:var(--signal-soft);color:var(--signal)} .badge.soon{background:var(--warn-soft);color:var(--warn)}
+.summary{display:flex;gap:12px;flex-wrap:wrap;font:600 14px var(--mono);margin:6px 0 10px}
+/* about */
+.src{padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.src b{font-family:var(--mono)}
+.disclaim{background:var(--warn-soft);border-radius:12px;padding:12px 14px}
+/* gate */
+.gate{position:fixed;inset:0;z-index:50;background:var(--paper);overflow:auto;padding:calc(var(--safe-t) + 24px) 20px calc(var(--safe-b) + 24px)}
+.gate .inner{max-width:560px;margin:0 auto}
+.toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 92px);transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-weight:600;z-index:60}
+@media print{
+  .strip,nav.tabs,.search,.back,.star,.cardfoot,.noprint{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .app{padding:0}
+  .cardx{break-inside:avoid;border-color:#000;border-left-width:4px}
+  .printcard{page-break-after:always}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="strip">
+    <span class="brand">Field Medicine Handbook <span class="offline" id="off"></span></span>
+    <a class="c911" href="tel:911">911</a>
+    <a class="cph" href="tel:18002221222" aria-label="Call Poison Help 1-800-222-1222">Poison</a>
+  </header>
+  <main id="main"></main>
+</div>
+<nav class="tabs" aria-label="Sections">
+  <button data-tab="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h10"/></svg>Handbook</button>
+  <button data-tab="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Care Log</button>
+  <button data-tab="kit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M12 11v5M9.5 13.5h5"/></svg>Kit</button>
+  <button data-tab="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Saved</button>
+  <button data-tab="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</button>
+</nav>
+<script>window.FMH={"version":"1.0.0","checked":"2026-11-29","sources":[{"id":"FA24","short":"AHA/Red Cross First Aid Guidelines 2024","citation":"Hewett Brumberg EK, Douma MJ, Alibertis K, et al. 2024 American Heart Association and American Red Cross Guidelines for First Aid. Circulation. 2024. doi:10.1161/CIR.0000000000001281","url":"https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines","checked":"2026-11-29"},{"id":"BLS25","short":"AHA 2025 Adult Basic Life Support","citation":"American Heart Association. 2025 Guidelines for CPR and Emergency Cardiovascular Care, Part 7: Adult Basic Life Support. Circulation. 2025.","url":"https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support","checked":"2026-11-29"},{"id":"STB","short":"ACS STOP THE BLEED booklet","citation":"American College of Surgeons. Save a Life: What Everyone Should Know to Stop Bleeding After an Injury. ACS STOP THE BLEED; 2017.","url":"https://www.stopthebleed.org/","checked":"2026-11-29"},{"id":"CDC-CO","short":"CDC Carbon Monoxide Poisoning Basics","citation":"Centers for Disease Control and Prevention. Carbon Monoxide Poisoning Basics and Clinical Guidance for Carbon Monoxide Poisoning Following Disasters and Severe Weather.","url":"https://www.cdc.gov/carbon-monoxide/","checked":"2026-11-29"},{"id":"CDC-HEAT","short":"CDC Heat-Related Illness","citation":"Centers for Disease Control and Prevention. Heat-Related Illnesses: What to Look For, What to Do (poster) and NIOSH Heat-related Illnesses.","url":"https://www.cdc.gov/niosh/heat-stress/about/illnesses.html","checked":"2026-11-29"},{"id":"CDC-COLD","short":"CDC Hypothermia and Frostbite","citation":"Centers for Disease Control and Prevention. Preventing Hypothermia; Preventing Frostbite.","url":"https://www.cdc.gov/winter-weather/prevention/index.html","checked":"2026-11-29"},{"id":"CDC-TBI","short":"CDC Concussion Danger Signs","citation":"Centers for Disease Control and Prevention. Symptoms of Mild TBI and Concussion: Danger Signs in Adults.","url":"https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html","checked":"2026-11-29"},{"id":"HRSA-PH","short":"HRSA Poison Help line","citation":"Health Resources and Services Administration. Poison Help: 1-800-222-1222.","url":"https://poisonhelp.hrsa.gov/","checked":"2026-11-29"}],"chapters":[{"id":"bleeding","num":4,"part":"Life Threats","title":"Massive Bleeding","lead":"Bleeding from a limb can kill in minutes. Pressure first, then a tourniquet or packing.","cards":[{"id":"bleed-recognize","title":"Is this life-threatening bleeding?","look":[["Blood spurting from the wound",["STB"]],["Blood that will not stop coming out",["STB"]],["Blood pooling on the ground",["STB"]],["Clothing or bandages soaked with blood",["STB"]],["Loss of all or part of an arm or leg",["STB"]],["The injured person is confused or unconscious",["STB"]]],"call":[["Call 911, or tell a specific person to call, before or while you start.",["STB"]]],"steps":[["Make sure the scene is safe for you. If you get hurt, you cannot help. Put on gloves if you have them.",["STB"]],["Open or remove clothing so you can see exactly where the blood is coming from.",["STB"]]],"avoid":[]},{"id":"bleed-pressure","title":"Direct pressure","look":[],"call":[["Call 911 for any life-threatening bleeding.",["STB"]]],"steps":[["Cover the wound with a clean cloth or gauze.",["STB"]],["Press straight down on the wound with both hands, as hard as you can. Use your body weight.",["STB","FA24:9.1"]],["Keep pressing without stopping until responders take over.",["STB"]],["If a hemostatic dressing is available, use it under your hands. It adds to pressure; it does not replace it.",["FA24:9.1"]],["Once bleeding is controlled, a firm pressure bandage can help keep it controlled.",["FA24:9.1"]]],"avoid":[["Do not rely on 'pressure points' away from the wound. Their benefit is uncertain.",["FA24:9.1"]]]},{"id":"bleed-pack","title":"Packing a deep wound","look":[["Use for deep wounds of the neck, shoulder or groin, or an arm or leg when you have no tourniquet.",["STB"]]],"call":[["Call 911.",["STB"]]],"steps":[["Expose the wound and wipe away pooled blood so you can find the source.",["STB"]],["Stuff gauze (hemostatic gauze if you have it) or a clean cloth deep into the wound, directly onto the bleeding spot.",["STB"]],["Press down on the packed wound with both hands, as hard as you can.",["STB"]],["Hold pressure until responders take over.",["STB"]]],"avoid":[]},{"id":"bleed-tq","title":"Tourniquet (arm or leg)","look":[["Life-threatening bleeding from an arm or leg that direct pressure does not control.",["FA24:9.1"]]],"call":[["Call 911. A person with a tourniquet needs a hospital.",["STB"]]],"steps":[["Place the tourniquet 2 to 3 inches above the wound. Not on a joint. Go above the joint if needed.",["STB"]],["Pull the strap as tight as you can and fasten it.",["STB"]],["Twist the rod (windlass) until the bleeding stops.",["STB","FA24:9.1"]],["Lock the rod so it cannot unwind.",["STB"]],["Write down the time you put it on. Log it in Care Log.",["STB"]],["Expect it to hurt. Pain does not mean it is wrong.",["STB"]]],"avoid":[["A commercial tourniquet works better than a homemade one. If you must improvise, use a band at least 2 inches wide, never a thin cord or wire.",["FA24:9.1"]]]}]},{"id":"airway","num":5,"part":"Life Threats","title":"Airway","lead":"Choking, overdose, or a person who is breathing but not awake.","cards":[{"id":"air-choke","title":"Choking adult or child (awake)","look":[["Severe choking: the person cannot get the object out by coughing.",["BLS25"]]],"call":[["Have someone call 911.",["BLS25"]]],"steps":[["Lean the person forward. Give up to 5 firm back blows between the shoulder blades with the heel of your hand.",["BLS25"]],["Then give up to 5 abdominal thrusts: stand behind, fist just above the belly button, pull in and up.",["BLS25"]],["Keep alternating 5 back blows and 5 abdominal thrusts until the object comes out or the person becomes unresponsive.",["BLS25"]],["If they become unresponsive: call 911 if not done, and start CPR if you are trained.",["BLS25"]]],"avoid":[["Infants are different: alternate 5 back blows with 5 chest thrusts, not abdominal thrusts.",["BLS25"]]]},{"id":"air-recovery","title":"Breathing but not fully awake","look":[["Decreased alertness from an illness (not an injury) and breathing normally.",["FA24:5.1"]]],"call":[["Call 911 for anyone who is not fully awake.",["FA24:5.1"]]],"steps":[["Roll the person onto their side (recovery position) so the airway stays clear.",["FA24:5.1"]],["Stay with them and keep watching their breathing.",["FA24:5.1"]],["Protect them from heat or cold while you wait.",["FA24:5.1"]]],"avoid":[["If you suspect a spine injury, keep them still unless you must move them for safety.",["FA24:9.4"]]]},{"id":"air-opioid","title":"Suspected opioid overdose","look":[["Unresponsive and not breathing, or not breathing normally, with possible opioid use.",["FA24:8.1"]]],"call":[["Call 911 right away.",["FA24:8.1"]]],"steps":[["Give naloxone if you have it. Nasal spray is sold without a prescription in the United States.",["FA24:8.1"]],["Start CPR (compressions and breaths) if you are trained.",["FA24:8.1"]]],"avoid":[]}]},{"id":"chest","num":6,"part":"Life Threats","title":"Breathing and Chest Wounds","lead":"An open hole in the chest is an emergency. Watch breathing closely.","cards":[{"id":"chest-open","title":"Open chest wound","look":[["A wound that goes into the chest, front, back or side.",["FA24:9.2"]]],"call":[["Call 911 immediately. This is a medical emergency.",["FA24:9.2"]]],"steps":[["You may leave the wound open to the air, cover it with a clean dressing that does not seal, or use a vented chest seal.",["FA24:9.2"]],["If there is heavy bleeding, control it with pressure.",["FA24:9.1"]],["If you placed any dressing and breathing gets worse, loosen it or take it off.",["FA24:9.2"]],["Keep watching breathing until responders arrive. Record breathing in Care Log.",["FA24:9.2"]]],"avoid":[]}]},{"id":"shock","num":7,"part":"Life Threats","title":"Shock","lead":"Shock means the body is not getting enough blood flow. Position, warmth, and 911.","cards":[{"id":"shock-position","title":"Positioning for shock","look":[],"call":[["Call 911.",["FA24:5.2"]]],"steps":[["If the person is alert, lay them flat on their back.",["FA24:5.2"]],["If they may vomit, may block their airway, or you cannot watch them every moment, use the side (recovery) position.",["FA24:5.2"]],["If there is no injury, raising the feet 6 to 12 inches may help. Lower them again if it causes pain or makes them feel worse.",["FA24:5.2"]],["Keep them warm and off cold ground.",["FA24:5.1"]],["Treat the cause: stop any bleeding first.",["FA24:9.1"]]],"avoid":[["Raise the feet only when there is no sign of injury.",["FA24:5.2"]]]}]},{"id":"head","num":8,"part":"Life Threats","title":"Head and Spine Injury","lead":"Most head bumps are minor. Know the danger signs that are not.","cards":[{"id":"head-danger","title":"Head injury danger signs","look":[["One pupil larger than the other",["CDC-TBI"]],["Very drowsy or cannot be woken up",["CDC-TBI"]],["Headache that gets worse and does not go away",["CDC-TBI"]],["Repeated vomiting",["CDC-TBI","FA24:9.5"]],["Seizure, slurred speech, weakness or numbness",["CDC-TBI","FA24:9.5"]],["Confused, agitated, or does not recognize people or places",["CDC-TBI"]],["Any loss of consciousness",["FA24:9.5"]]],"call":[["Any danger sign: call 911 or go to the emergency department now.",["CDC-TBI","FA24:9.5"]]],"steps":[["Stop the activity right away. No return to sport or work until a health professional has checked them.",["FA24:9.5"]],["Have someone stay with them and recheck often. Signs can appear hours later.",["CDC-TBI"]]],"avoid":[]},{"id":"head-spine","title":"Possible neck or back injury","look":[["Fall, crash, or blow with neck or back pain, numbness, or weakness.",["FA24:9.4"]]],"call":[["Call 911.",["FA24:9.4"]]],"steps":[["Keep the person still. Move them only if staying put is unsafe.",["FA24:9.4"]]],"avoid":[["Do not force a rigid neck collar or a long board. First aid providers should not use them routinely.",["FA24:9.4"]],["For a penetrating wound (stab or gunshot), do not delay care to immobilize the spine.",["FA24:9.4"]]]}]},{"id":"burns","num":9,"part":"Environment and Poisoning","title":"Burns","lead":"Cool the burn fast with clean running water, then cover it loosely.","cards":[{"id":"burn-thermal","title":"Heat burns","look":[],"call":[["Signs of smoke inhalation (soot, hoarse voice, trouble breathing): call 911.",["FA24:9.8"]],["Deep burns, or blistered burns larger than the person's palm or on the face, hands, feet or genitals: get medical care promptly.",["FA24:9.8"]]],"steps":[["Cool the burn right away, preferably with clean running water, for 5 to 20 minutes.",["FA24:9.8"]],["Take off rings, watches, belts and tight clothing near the burn quickly, before swelling.",["FA24:9.8"]],["Cover loosely with a clean cloth or a dry non-stick dressing.",["FA24:9.8"]],["Over-the-counter pain medicine is reasonable if the person can take it.",["FA24:9.8"]],["Small blistered burns cared for at home: petroleum jelly, honey or aloe under a non-stick dressing may help.",["FA24:9.8"]]],"avoid":[["Watch young children for getting too cold while cooling.",["FA24:9.8"]],["No running water? For a small burn with unbroken skin, ice wrapped in cloth may be used. Never put ice directly on skin.",["FA24:9.8"]]]},{"id":"burn-chem","title":"Chemical on skin or in eye","look":[],"call":[["Trouble breathing, feeling sick all over, or a large exposure: call 911.",["FA24:8.2"]],["Call Poison Help, 1-800-222-1222, for advice on the specific chemical.",["HRSA-PH","FA24:8.2"]]],"steps":[["Skin: brush off dry powder first, then rinse with running water for at least 15 minutes.",["FA24:8.2"]],["Remove contaminated clothing and jewelry.",["FA24:8.2"]],["Eye: rinse right away with lots of tap water for 15 minutes. Saline or eyewash is fine if it is right there.",["FA24:8.3"]],["Rinse so the runoff does not go into the other eye or onto other people.",["FA24:8.3"]]],"avoid":[["Follow the product label or Poison Help if they give a chemical-specific instruction.",["FA24:8.2"]]]}]},{"id":"heatcold","num":10,"part":"Environment and Poisoning","title":"Heat and Cold","lead":"Power outages and storms make heat stroke and hypothermia common.","cards":[{"id":"heat-stroke","title":"Heat stroke and heat exhaustion","look":[["Heat stroke: high body temperature (103°F or higher), hot red skin, confusion, passing out",["CDC-HEAT"]],["Heat exhaustion: heavy sweating, cold pale clammy skin, fast weak pulse, nausea, dizziness, weakness",["CDC-HEAT"]]],"call":[["Heat illness with confusion or any change in thinking is heat stroke: call 911.",["FA24:7.9","CDC-HEAT"]]],"steps":[["Get the person out of the heat, remove extra clothing, and stop all exertion.",["FA24:7.9"]],["Heat stroke: cool fast. Immersing the body from the neck down in cool-to-cold water for up to 15 minutes, or until thinking clears, is the best option.",["FA24:7.9"]],["No tub? Use ice packs, a cold shower, wet cloths with a fan, or cooling vests.",["FA24:7.9","CDC-HEAT"]],["If awake and able to swallow, give cool drinks. A sports drink (4-9% sugar with salts) is a good choice if you have it.",["FA24:7.9","FA24:7.10"]]],"avoid":[["Do not give drinks to someone who is confused, in shock, or cannot swallow safely.",["FA24:7.10"]]]},{"id":"cold-hypo","title":"Hypothermia","look":[["Shivering, exhaustion, confusion, fumbling hands, slurred speech, drowsiness",["CDC-COLD"]]],"call":[["Not fully awake, or pale, blue or frozen skin: call 911 and rewarm with anything you have.",["FA24:7.7"]]],"steps":[["Move them to a warm place and remove wet clothing.",["FA24:7.7"]],["Wrap in blankets. Add active heat (heat packs, warm air) if you have it, with a layer of cloth between heat and skin.",["FA24:7.7"]],["Can't move them? Insulate from the ground, cover head and neck, and add a wind barrier (plastic or foil) over a dry layer.",["FA24:7.7"]],["If awake and able to swallow, give high-calorie food or drinks.",["FA24:7.7"]],["Check heat sources often for burns.",["FA24:7.7"]]],"avoid":[["Do not rub, massage, or put heat directly on the arms and legs.",["FA24:7.7"]],["No warm shower or bath for someone who is not fully awake.",["FA24:7.7"]],["Small hand or boot warmers are not enough on their own.",["FA24:7.7"]]]},{"id":"cold-frost","title":"Frostbite","look":[["Red or painful skin first; then white or grayish-yellow, firm or waxy, numb skin",["CDC-COLD"]]],"call":[["Get prompt medical care for frostbite.",["FA24:7.8","CDC-COLD"]]],"steps":[["Treat hypothermia first if present.",["FA24:7.8"]],["Remove rings and tight items from the area.",["FA24:7.8"]],["Rewarm in clean lukewarm water, 99-104°F (37-40°C), as soon as there is no risk of refreezing.",["FA24:7.8"]],["No warm water? Let it rewarm in warm air or against warm skin.",["FA24:7.8"]],["Wrap loosely in bulky clean dry dressings, with padding between fingers and toes.",["FA24:7.8"]]],"avoid":[["Do not rewarm if it might freeze again.",["FA24:7.8"]],["Do not walk on frostbitten feet if you can avoid it. Do not rub the area.",["FA24:7.8","CDC-COLD"]],["Do not pop or cut blisters.",["FA24:7.8"]]]}]},{"id":"poison","num":11,"part":"Environment and Poisoning","title":"Poisoning","lead":"Carbon monoxide after storms, chemicals at home, and the wrong pills. Poison Help: 1-800-222-1222.","cards":[{"id":"poison-co","title":"Carbon monoxide (CO)","look":[["Headache, dizziness, weakness, upset stomach, vomiting, chest pain, confusion. Often called 'flu-like'",["CDC-CO"]],["Several people in the same place sick at once, without fever",["CDC-CO"]],["A generator, grill, camp stove or car running indoors or near a window",["CDC-CO"]]],"call":[["Get to fresh air right away, then call Poison Help, 1-800-222-1222.",["HRSA-PH"]],["Anyone not fully awake or not breathing well: call 911.",["HRSA-PH"]]],"steps":[["Move everyone, including pets, outside to fresh air.",["CDC-CO"]],["Anyone not fully awake: recovery position and call 911.",["FA24:5.1"]]],"avoid":[["Never run a generator, grill, camp stove or charcoal burner inside a home, basement, garage or camper, or near an open window.",["CDC-CO"]],["Never heat a home with a gas oven.",["CDC-CO"]],["People who are asleep or drunk can die before they feel symptoms. Install battery CO alarms near sleeping areas.",["CDC-CO"]]]},{"id":"poison-swallow","title":"Swallowed medicine or chemical","look":[],"call":[["Collapsed, not breathing, or having a seizure: call 911.",["HRSA-PH"]],["Otherwise call Poison Help, 1-800-222-1222, even if there are no symptoms yet.",["HRSA-PH"]]],"steps":[["Find the container and have it in hand when you call.",["HRSA-PH"]],["Follow the poison expert's instructions exactly. They will tell you if an ambulance is needed.",["HRSA-PH"]]],"avoid":[["Do not try home first aid for a swallowed poison. Call the experts first and do what they say.",["HRSA-PH"]]]}]},{"id":"bites","num":12,"part":"Environment and Poisoning","title":"Bites and Stings","lead":"Snakes, bees, ticks, spiders and scorpions. Most old remedies do harm.","cards":[{"id":"bite-snake","title":"Snakebite (North America)","look":[],"call":[["Call 911 for any bite from a venomous or possibly venomous snake.",["FA24:7.4"]]],"steps":[["Keep the person calm and still. Keep the bitten limb still. Do not let this delay getting to care.",["FA24:7.4"]],["Remove rings, watches and tight items from the bitten limb.",["FA24:7.4"]]],"avoid":[["No tourniquet.",["FA24:7.4"]],["No cutting or suction.",["FA24:7.4"]],["No ice.",["FA24:7.4"]],["No electric shock.",["FA24:7.4"]],["No tight pressure wrapping.",["FA24:7.4"]]],"log":"Note the time of the bite in Care Log."},{"id":"bite-sting","title":"Bee, wasp and hornet stings","look":[["Allergic reaction signs: trouble breathing, swelling of face or throat, hives all over, fainting",["FA24:6.5"]]],"call":[["Any sign of a severe allergic reaction: call 911.",["FA24:7.1","FA24:6.5"]]],"steps":[["Severe reaction: the person should use their epinephrine auto-injector. Help them if they cannot.",["FA24:6.5"]],["If there is no improvement and help is more than 5 to 10 minutes away, a second dose may be considered.",["FA24:6.5"]],["Remove a stinger left in the skin as soon as possible, by scraping or plucking.",["FA24:7.1"]],["Wash with soap and water. A cold pack can ease pain.",["FA24:7.1"]],["Over-the-counter antihistamine pills or hydrocortisone cream can ease itching.",["FA24:7.1"]]],"avoid":[["A sting in the eye needs a medical check.",["FA24:7.1"]]]},{"id":"bite-tick","title":"Tick bite","look":[],"call":[["Where Lyme disease is common, see a health professional within 72 hours of removing a swollen (engorged) tick.",["FA24:7.2"]]],"steps":[["Remove the tick as soon as possible.",["FA24:7.2"]],["Grasp the head as close to the skin as you can with fine tweezers or a tick tool. Pull straight up with steady, even pressure.",["FA24:7.2"]]],"avoid":[]},{"id":"bite-spider","title":"Spider bite or scorpion sting","look":[],"call":[["Trouble breathing, stiff muscles, dizziness or confusion: call 911.",["FA24:7.6"]],["Pain spreading or not controlled by OTC medicine, an open sore, or whole-body symptoms: get medical care.",["FA24:7.6"]]],"steps":[["Scorpion sting pain: ice, OTC pain medicine, or lidocaine cream on unbroken skin can help.",["FA24:7.6"]]],"avoid":[]}]}],"kit":[{"id":"gloves","name":"Disposable gloves","for":["bleed-recognize"]},{"id":"tq","name":"Commercial tourniquet (windlass type)","for":["bleed-tq"]},{"id":"hemo","name":"Hemostatic gauze","for":["bleed-pressure","bleed-pack"]},{"id":"gauze","name":"Rolled gauze","for":["bleed-pack"]},{"id":"pressure","name":"Pressure bandage","for":["bleed-pressure"]},{"id":"marker","name":"Permanent marker (tourniquet time)","for":["bleed-tq"]},{"id":"nonstick","name":"Non-stick dressings","for":["burn-thermal"]},{"id":"ventseal","name":"Vented chest seal","for":["chest-open"]},{"id":"naloxone","name":"Naloxone nasal spray","for":["air-opioid"]},{"id":"epi","name":"Epinephrine auto-injector (if prescribed)","for":["bite-sting"]},{"id":"saline","name":"Saline or eyewash","for":["burn-chem"]},{"id":"petro","name":"Petroleum jelly","for":["burn-thermal"]},{"id":"pain","name":"OTC pain reliever","for":["burn-thermal","bite-spider"]},{"id":"antihist","name":"OTC antihistamine tablets","for":["bite-sting"]},{"id":"hydrocort","name":"Hydrocortisone cream","for":["bite-sting"]},{"id":"tweezers","name":"Fine-tip tweezers or tick tool","for":["bite-tick","bite-sting"]},{"id":"coldpack","name":"Instant cold packs","for":["heat-stroke","bite-sting"]},{"id":"heatpack","name":"Chemical heat packs","for":["cold-hypo"]},{"id":"blanket","name":"Emergency foil blanket","for":["cold-hypo","shock-position"]},{"id":"thermo","name":"Thermometer","for":["heat-stroke","cold-hypo"]},{"id":"ors","name":"Sports drink or oral rehydration mix","for":["heat-stroke"]},{"id":"coalarm","name":"Battery CO alarm (one near each sleeping area)","for":["poison-co"]},{"id":"shears","name":"Trauma shears","for":["bleed-recognize"]}]};</script>
+<script>/* Field Medicine Handbook — app logic. Content is injected at build time as window.FMH. */
+(function () {
+  "use strict";
+  var D = window.FMH;
+  var SRC = {};
+  D.sources.forEach(function (s) { SRC[s.id] = s; });
+  var CARDS = {};
+  D.chapters.forEach(function (ch) { ch.cards.forEach(function (c) { c.chapter = ch; CARDS[c.id] = c; }); });
+
+  /* ---------- storage (device only) ---------- */
+  var KEY = "fmh.v1";
+  var mem = { accepted: false, stars: [], recent: [], people: [], kit: {} };
+  function load() {
+    try { var raw = localStorage.getItem(KEY); if (raw) mem = Object.assign(mem, JSON.parse(raw)); } catch (e) {}
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {}
+  }
+  load();
+
+  /* ---------- helpers ---------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function refs(list) {
+    return '<span class="refs">[' + list.map(function (r) {
+      var p = r.split(":"); return esc(p[0] + (p[1] ? " §" + p[1] : ""));
+    }).join("; ") + "]</span>";
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function stamp(ts) { var d = new Date(ts); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+  function dayLabel(ts) { var d = new Date(ts); return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }); }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function toast(msg) {
+    var t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 1800);
+  }
+
+  /* ---------- routing ---------- */
+  var view = { tab: "book", chapter: null, card: null, q: "" };
+  var main = $("#main");
+  function go(patch) { Object.assign(view, patch); render(); window.scrollTo(0, 0); }
+
+  function render() {
+    document.querySelectorAll("nav.tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === view.tab); });
+    if (view.tab === "book") return view.card ? renderCard(CARDS[view.card]) : view.chapter ? renderChapter(view.chapter) : renderIndex();
+    if (view.tab === "log") return renderLog();
+    if (view.tab === "kit") return renderKit();
+    if (view.tab === "saved") return renderSaved();
+    if (view.tab === "about") return renderAbout();
+  }
+
+  /* ---------- handbook ---------- */
+  function renderIndex() {
+    var h = '<h1>Field Medicine Handbook</h1><p class="sub">Evidence-based care for when help is delayed. Tap a chapter.</p>';
+    h += '<input class="search" id="q" type="search" placeholder="Search: tourniquet, burn, snake, CO…" value="' + esc(view.q) + '" aria-label="Search">';
+    h += '<div id="results"></div><div id="chapters">';
+    var part = "";
+    D.chapters.forEach(function (ch) {
+      if (ch.part !== part) { if (part) h += "</ul>"; part = ch.part; h += '<div class="part">' + esc(part) + '</div><ul class="ledger">'; }
+      h += '<li><button data-ch="' + ch.id + '"><span class="n">' + ch.num + '</span><span class="t">' + esc(ch.title) +
+        '<span class="l">' + esc(ch.lead) + '</span></span><span class="arrow">›</span></button></li>';
+    });
+    h += "</ul></div>";
+    main.innerHTML = h;
+    main.querySelectorAll("[data-ch]").forEach(function (b) { b.onclick = function () { go({ chapter: b.dataset.ch }); }; });
+    var q = $("#q");
+    q.oninput = function () { view.q = q.value; search(); };
+    if (view.q) search();
+  }
+  function cardText(c) {
+    var t = [c.title, c.chapter.title];
+    ["look", "call", "steps", "avoid"].forEach(function (k) { c[k].forEach(function (i) { t.push(i[0]); }); });
+    return t.join(" ").toLowerCase();
+  }
+  function search() {
+    var q = view.q.trim().toLowerCase(), box = $("#results"), chs = $("#chapters");
+    if (!q) { box.innerHTML = ""; chs.style.display = ""; return; }
+    chs.style.display = "none";
+    var words = q.split(/\s+/);
+    var hits = Object.keys(CARDS).map(function (k) { return CARDS[k]; }).filter(function (c) {
+      var t = cardText(c); return words.every(function (w) { return t.indexOf(w) >= 0; });
+    });
+    box.innerHTML = hits.length ? '<ul class="ledger">' + hits.map(function (c) {
+      return '<li><button data-card="' + c.id + '"><span class="n">' + c.chapter.num + '</span><span class="t">' + esc(c.title) +
+        '<span class="l">' + esc(c.chapter.title) + '</span></span><span class="arrow">›</span></button></li>';
+    }).join("") + "</ul>" : '<p class="empty">No match. Try a simpler word.</p>';
+    box.querySelectorAll("[data-card]").forEach(function (b) { b.onclick = function () { openCard(b.dataset.card); }; });
+  }
+  function openCard(id) { var c = CARDS[id]; go({ tab: "book", chapter: c.chapter.id, card: id }); }
+  function renderChapter(id) {
+    var ch = D.chapters.filter(function (x) { return x.id === id; })[0];
+    var h = '<button class="back" id="back">‹ All chapters</button><div class="part">Chapter ' + ch.num + " · " + esc(ch.part) + "</div>";
+    h += "<h1>" + esc(ch.title) + '</h1><p class="sub">' + esc(ch.lead) + "</p>";
+    h += ch.cards.map(cardHTML).join("");
+    main.innerHTML = h;
+    $("#back").onclick = function () { go({ chapter: null, card: null }); };
+    wireCards();
+  }
+  function renderCard(c) {
+    remember(c.id);
+    var h = '<button class="back" id="back">‹ ' + esc(c.chapter.title) + "</button>" + cardHTML(c);
+    main.innerHTML = h;
+    $("#back").onclick = function () { go({ card: null }); };
+    wireCards();
+  }
+  function list(items, tag, cls) {
+    return "<" + tag + ' class="' + cls + '">' + items.map(function (i) { return "<li><span>" + esc(i[0]) + " " + refs(i[1]) + "</span></li>"; }).join("") + "</" + tag + ">";
+  }
+  function cardHTML(c) {
+    var on = mem.stars.indexOf(c.id) >= 0;
+    var h = '<article class="cardx" id="card-' + c.id + '"><div class="cardhead"><h2>' + esc(c.title) + "</h2>" +
+      '<button class="star' + (on ? " on" : "") + '" data-star="' + c.id + '" aria-label="Save card">' + (on ? "★" : "☆") + "</button></div>";
+    if (c.look.length) h += '<div class="sec look">Recognize</div>' + list(c.look, "ul", "plain");
+    if (c.call.length) h += '<div class="sec call">Call for help</div><div class="callbox">' + c.call.map(function (i) { return "<p>" + esc(i[0]) + " " + refs(i[1]) + "</p>"; }).join("") + "</div>";
+    if (c.steps.length) h += '<div class="sec do">Do</div>' + list(c.steps, "ol", "steps");
+    if (c.avoid.length) h += '<div class="sec no">Avoid</div>' + list(c.avoid, "ul", "plain nobox");
+    if (c.log) h += '<p class="logtip">' + esc(c.log) + "</p>";
+    h += '<div class="cardfoot"><button class="btn small" data-logcard="' + c.id + '">Log this in Care Log</button><button class="btn small" data-print="' + c.id + '">Print card</button></div></article>';
+    return h;
+  }
+  function wireCards() {
+    main.querySelectorAll("[data-star]").forEach(function (b) {
+      b.onclick = function () {
+        var id = b.dataset.star, i = mem.stars.indexOf(id);
+        if (i >= 0) mem.stars.splice(i, 1); else mem.stars.unshift(id);
+        save(); b.classList.toggle("on"); b.textContent = b.classList.contains("on") ? "★" : "☆";
+      };
+    });
+    main.querySelectorAll("[data-logcard]").forEach(function (b) {
+      b.onclick = function () { pendingNote = "Followed card: " + CARDS[b.dataset.logcard].title; go({ tab: "log" }); };
+    });
+    main.querySelectorAll("[data-print]").forEach(function (b) { b.onclick = function () { printCards([b.dataset.print]); }; });
+  }
+  function remember(id) {
+    mem.recent = [id].concat(mem.recent.filter(function (x) { return x !== id; })).slice(0, 8); save();
+  }
+
+  /* ---------- saved & recent ---------- */
+  function renderSaved() {
+    var h = "<h1>Saved</h1><p class=\"sub\">Starred cards and the ones you opened last. Print them for your kit.</p>";
+    function rows(ids) {
+      ids = ids.filter(function (i) { return CARDS[i]; });
+      if (!ids.length) return '<p class="empty">Nothing here yet.</p>';
+      return '<ul class="ledger">' + ids.map(function (i) { var c = CARDS[i];
+        return '<li><button data-card="' + i + '"><span class="n">' + c.chapter.num + '</span><span class="t">' + esc(c.title) + '<span class="l">' + esc(c.chapter.title) + '</span></span><span class="arrow">›</span></button></li>'; }).join("") + "</ul>";
+    }
+    h += '<div class="part">Starred</div>' + rows(mem.stars);
+    h += '<div class="part">Recently opened</div>' + rows(mem.recent);
+    h += '<div class="cardfoot"><button class="btn" id="printstar">Print starred cards</button><button class="btn" id="printall">Print all cards</button></div>';
+    main.innerHTML = h;
+    main.querySelectorAll("[data-card]").forEach(function (b) { b.onclick = function () { openCard(b.dataset.card); }; });
+    $("#printstar").onclick = function () { if (!mem.stars.length) return toast("Star a card first"); printCards(mem.stars); };
+    $("#printall").onclick = function () { printCards(Object.keys(CARDS)); };
+  }
+  function printCards(ids) {
+    var prev = main.innerHTML;
+    main.innerHTML = ids.map(function (i) { return '<div class="printcard"><div class="part">Field Medicine Handbook · Ch ' + CARDS[i].chapter.num + "</div>" + cardHTML(CARDS[i]) + "</div>"; }).join("");
+    setTimeout(function () { window.print(); main.innerHTML = prev; render(); }, 50);
+  }
+
+  /* ---------- care log ---------- */
+  var pendingNote = "";
+  var activePerson = null;
+  var EV = [
+    ["vitals", "Vitals check"], ["tq", "Tourniquet on"], ["bleed", "Bleeding check"], ["dressing", "Dressing change"],
+    ["med", "Medicine given"], ["fluid", "Drink / fluids"], ["urine", "Urine passed"], ["temp", "Warming / cooling"], ["note", "Note"]
+  ];
+  function evName(k) { for (var i = 0; i < EV.length; i++) if (EV[i][0] === k) return EV[i][1]; return k; }
+  function person() { return mem.people.filter(function (p) { return p.id === activePerson; })[0]; }
+  function renderLog() {
+    if (!activePerson && mem.people.length) activePerson = mem.people[0].id;
+    var p = person();
+    var h = '<h1>Care Log</h1><p class="sub">Keep a timed record over hours or days. Show it to responders when they arrive.</p>';
+    h += '<div class="people">' + mem.people.map(function (x) {
+      return '<button class="chip' + (x.id === activePerson ? " on" : "") + '" data-person="' + x.id + '">' + esc(x.name) + "</button>";
+    }).join("") + '<button class="chip" id="addp">+ Person</button></div>';
+    if (!p) {
+      h += '<p class="empty">Add the injured or sick person to start a log.</p>';
+      main.innerHTML = h; wireLog(); return;
+    }
+    h += '<div class="panel">' +
+      '<div class="field"><label for="ev">What happened</label><select id="ev">' + EV.map(function (e) { return '<option value="' + e[0] + '">' + e[1] + "</option>"; }).join("") + "</select></div>" +
+      '<div class="field" style="margin-top:10px"><label for="at">Time</label><input id="at" type="datetime-local"></div>' +
+      '<div id="vit" class="grid2" style="margin-top:10px">' +
+      '<div class="field"><label for="pulse">Pulse /min</label><input id="pulse" inputmode="numeric" maxlength="3"></div>' +
+      '<div class="field"><label for="resp">Breaths /min</label><input id="resp" inputmode="numeric" maxlength="3"></div>' +
+      '<div class="field"><label for="temp">Temp °F</label><input id="temp" inputmode="decimal" maxlength="5"></div>' +
+      '<div class="field"><label for="avpu">Alertness</label><select id="avpu"><option value="">—</option><option>Alert</option><option>Responds to voice</option><option>Responds to pain only</option><option>Unresponsive</option></select></div></div>' +
+      '<div class="field" style="margin-top:10px"><label for="note">Details</label><textarea id="note" placeholder="What you saw, what you did, product name and amount exactly as written on the label…">' + esc(pendingNote) + "</textarea></div>" +
+      '<div class="cardfoot"><button class="btn solid" id="addev">Add to log</button></div></div>';
+    h += '<div class="cardfoot noprint"><button class="btn" id="share">Share / copy for responders</button><button class="btn" id="printlog">Print log</button><button class="btn" id="delp">Remove person</button></div>';
+    h += timelineHTML(p);
+    main.innerHTML = h;
+    pendingNote = "";
+    var now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    $("#at").value = now.toISOString().slice(0, 16);
+    var ev = $("#ev"), vit = $("#vit");
+    ev.onchange = function () { vit.style.display = ev.value === "vitals" ? "" : "none"; };
+    ev.onchange();
+    wireLog();
+  }
+  function timelineHTML(p) {
+    if (!p.events.length) return '<p class="empty">No entries yet.</p>';
+    var evs = p.events.slice().sort(function (a, b) { return b.t - a.t; }), h = "", day = "";
+    evs.forEach(function (e) {
+      var d = dayLabel(e.t);
+      if (d !== day) { if (day) h += "</ul>"; day = d; h += '<div class="day">' + esc(d) + '</div><ul class="timeline">'; }
+      h += '<li class="ev-' + e.k + '"><button class="del" data-del="' + e.id + '" aria-label="Delete entry">✕</button><div class="when">' + stamp(e.t) + '</div><div class="what">' + esc(evName(e.k)) + "</div>" + (e.v ? "<div>" + esc(e.v) + "</div>" : "") + (e.n ? "<div>" + esc(e.n) + "</div>" : "") + "</li>";
+    });
+    return h + "</ul>";
+  }
+  function wireLog() {
+    main.querySelectorAll("[data-person]").forEach(function (b) { b.onclick = function () { activePerson = b.dataset.person; render(); }; });
+    $("#addp").onclick = function () {
+      var name = prompt("Name or label (for example: Dad, Neighbor, Patient 1)");
+      if (!name) return;
+      var p = { id: uid(), name: name.slice(0, 40), events: [] }; mem.people.push(p); activePerson = p.id; save(); render();
+    };
+    var add = $("#addev");
+    if (!add) return;
+    add.onclick = function () {
+      var k = $("#ev").value, t = new Date($("#at").value).getTime() || Date.now(), v = "";
+      if (k === "vitals") {
+        var parts = [];
+        if ($("#pulse").value) parts.push("Pulse " + $("#pulse").value);
+        if ($("#resp").value) parts.push("Breaths " + $("#resp").value);
+        if ($("#temp").value) parts.push("Temp " + $("#temp").value + "°F");
+        if ($("#avpu").value) parts.push($("#avpu").value);
+        v = parts.join(" · ");
+      }
+      var n = $("#note").value.trim().slice(0, 600);
+      if (!v && !n && k === "note") return toast("Write a note first");
+      person().events.push({ id: uid(), k: k, t: t, v: v, n: n }); save(); toast("Logged " + stamp(t)); render();
+    };
+    main.querySelectorAll("[data-del]").forEach(function (b) {
+      b.onclick = function () {
+        if (!confirm("Delete this entry?")) return;
+        var p = person(); p.events = p.events.filter(function (e) { return e.id !== b.dataset.del; }); save(); render();
+      };
+    });
+    $("#delp").onclick = function () {
+      if (!confirm("Remove this person and their whole log from this device?")) return;
+      mem.people = mem.people.filter(function (x) { return x.id !== activePerson; }); activePerson = null; save(); render();
+    };
+    $("#share").onclick = function () {
+      var p = person(), lines = ["CARE LOG: " + p.name];
+      p.events.slice().sort(function (a, b) { return a.t - b.t; }).forEach(function (e) {
+        lines.push(dayLabel(e.t) + " " + stamp(e.t) + "  " + evName(e.k) + (e.v ? " — " + e.v : "") + (e.n ? " — " + e.n : ""));
+      });
+      var txt = lines.join("\n");
+      if (navigator.share) { navigator.share({ title: "Care Log", text: txt }).catch(function () {}); }
+      else if (navigator.clipboard) { navigator.clipboard.writeText(txt).then(function () { toast("Copied"); }, function () { toast("Copy failed"); }); }
+    };
+    $("#printlog").onclick = function () { window.print(); };
+  }
+
+  /* ---------- kit ---------- */
+  function renderKit() {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var soon = new Date(today.getTime() + 30 * 864e5);
+    var have = 0, exp = 0, near = 0;
+    var rows = D.kit.map(function (it) {
+      var st = mem.kit[it.id] || {}, badge = "";
+      if (st.have) have++;
+      if (st.exp) {
+        var d = new Date(st.exp + "T00:00:00");
+        if (d < today) { exp++; badge = '<span class="badge exp">EXPIRED</span>'; }
+        else if (d <= soon) { near++; badge = '<span class="badge soon">≤30 DAYS</span>'; }
+      }
+      var used = it.for.filter(function (f) { return CARDS[f]; }).map(function (f) { return CARDS[f].title; }).join(", ");
+      return '<div class="kitrow"><input type="checkbox" data-have="' + it.id + '"' + (st.have ? " checked" : "") + ' aria-label="Have ' + esc(it.name) + '">' +
+        '<div><span class="nm">' + esc(it.name) + "</span>" + badge + '<span class="for">Used in: ' + esc(used) + "</span></div>" +
+        '<input type="date" data-exp="' + it.id + '" value="' + esc(st.exp || "") + '" aria-label="Expiry date for ' + esc(it.name) + '"></div>';
+    }).join("");
+    main.innerHTML = '<h1>Home Kit</h1><p class="sub">Check what you have and enter expiry dates. Items are linked to the cards that use them.</p>' +
+      '<div class="summary"><span>HAVE ' + have + "/" + D.kit.length + '</span><span style="color:var(--signal)">EXPIRED ' + exp + '</span><span style="color:var(--warn)">SOON ' + near + "</span></div>" + rows;
+    main.querySelectorAll("[data-have]").forEach(function (b) {
+      b.onchange = function () { var s = mem.kit[b.dataset.have] = mem.kit[b.dataset.have] || {}; s.have = b.checked; save(); renderKit(); };
+    });
+    main.querySelectorAll("[data-exp]").forEach(function (b) {
+      b.onchange = function () { var s = mem.kit[b.dataset.exp] = mem.kit[b.dataset.exp] || {}; s.exp = b.value; save(); renderKit(); };
+    });
+  }
+
+  /* ---------- about ---------- */
+  function renderAbout() {
+    main.innerHTML = "<h1>About</h1>" +
+      '<div class="disclaim"><b>Not medical advice.</b> This handbook gives general first aid information from published guidelines. It does not diagnose and does not replace a doctor, 911, or Poison Help (1-800-222-1222). In an emergency, call 911 first. Get hands-on training (first aid, CPR, STOP THE BLEED).</div>' +
+      '<div class="part">Sources</div><p class="sub">Every step in this app shows its source in brackets. Content checked against these sources on ' + esc(D.checked) + ".</p>" +
+      D.sources.map(function (s) { return '<div class="src"><b>' + esc(s.id) + "</b> — " + esc(s.citation) + "<br><span class=\"refs\">" + esc(s.url) + "</span></div>"; }).join("") +
+      '<div class="part">Privacy</div><p>No account. No tracking. No data leaves this device. Your Care Log and Kit are stored only on this phone and are erased if you delete the app.</p>' +
+      '<p><a href="privacy.html">Privacy policy</a></p>' +
+      '<div class="part">App</div><p>Version ' + esc(D.version) + "<br>HAKOYA LLC dba Auravyx Systems</p>" +
+      '<div class="cardfoot"><button class="btn" id="wipe">Erase all data on this device</button></div>';
+    $("#wipe").onclick = function () {
+      if (!confirm("Erase Care Log, Kit and saved cards from this device?")) return;
+      mem = { accepted: true, stars: [], recent: [], people: [], kit: {} }; save(); toast("Erased"); render();
+    };
+  }
+
+  /* ---------- first-run notice ---------- */
+  function gate() {
+    if (mem.accepted) return;
+    var g = document.createElement("div"); g.className = "gate";
+    g.innerHTML = '<div class="inner"><h1>Before you use this handbook</h1>' +
+      '<div class="disclaim"><p><b>In an emergency, call 911 first.</b> For poisoning, call Poison Help: 1-800-222-1222.</p>' +
+      "<p>This app gives general first aid steps from published guidelines (American Heart Association and American Red Cross, American College of Surgeons STOP THE BLEED, CDC). It is not a diagnosis and not a substitute for medical care or training.</p>" +
+      "<p>Everything you enter stays on this device.</p></div>" +
+      '<div class="cardfoot"><button class="btn signal" id="ok">I understand</button></div></div>';
+    document.body.appendChild(g);
+    $("#ok").onclick = function () { mem.accepted = true; save(); g.remove(); };
+  }
+
+  /* ---------- offline indicator ---------- */
+  function net() { var o = $("#off"); if (o) o.textContent = navigator.onLine ? "" : "OFFLINE · READY"; }
+  window.addEventListener("online", net); window.addEventListener("offline", net);
+
+  document.querySelectorAll("nav.tabs button").forEach(function (b) {
+    b.onclick = function () { go({ tab: b.dataset.tab, chapter: null, card: null, q: "" }); };
+  });
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+  net(); render(); gate();
+})();
+</script>
+</body>
+</html>

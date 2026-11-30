@@ -1,0 +1,1287 @@
+[
+  {
+    "id": "bleeding",
+    "num": 4,
+    "part": "Life Threats",
+    "title": "Massive Bleeding",
+    "lead": "Bleeding from a limb can kill in minutes. Pressure first, then a tourniquet or packing.",
+    "cards": [
+      {
+        "id": "bleed-recognize",
+        "title": "Is this life-threatening bleeding?",
+        "look": [
+          [
+            "Blood spurting from the wound",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "Blood that will not stop coming out",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "Blood pooling on the ground",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "Clothing or bandages soaked with blood",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "Loss of all or part of an arm or leg",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "The injured person is confused or unconscious",
+            [
+              "STB"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Call 911, or tell a specific person to call, before or while you start.",
+            [
+              "STB"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Make sure the scene is safe for you. If you get hurt, you cannot help. Put on gloves if you have them.",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "Open or remove clothing so you can see exactly where the blood is coming from.",
+            [
+              "STB"
+            ]
+          ]
+        ],
+        "avoid": []
+      },
+      {
+        "id": "bleed-pressure",
+        "title": "Direct pressure",
+        "look": [],
+        "call": [
+          [
+            "Call 911 for any life-threatening bleeding.",
+            [
+              "STB"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Cover the wound with a clean cloth or gauze.",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "Press straight down on the wound with both hands, as hard as you can. Use your body weight.",
+            [
+              "STB",
+              "FA24:9.1"
+            ]
+          ],
+          [
+            "Keep pressing without stopping until responders take over.",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "If a hemostatic dressing is available, use it under your hands. It adds to pressure; it does not replace it.",
+            [
+              "FA24:9.1"
+            ]
+          ],
+          [
+            "Once bleeding is controlled, a firm pressure bandage can help keep it controlled.",
+            [
+              "FA24:9.1"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "Do not rely on 'pressure points' away from the wound. Their benefit is uncertain.",
+            [
+              "FA24:9.1"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "bleed-pack",
+        "title": "Packing a deep wound",
+        "look": [
+          [
+            "Use for deep wounds of the neck, shoulder or groin, or an arm or leg when you have no tourniquet.",
+            [
+              "STB"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Call 911.",
+            [
+              "STB"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Expose the wound and wipe away pooled blood so you can find the source.",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "Stuff gauze (hemostatic gauze if you have it) or a clean cloth deep into the wound, directly onto the bleeding spot.",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "Press down on the packed wound with both hands, as hard as you can.",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "Hold pressure until responders take over.",
+            [
+              "STB"
+            ]
+          ]
+        ],
+        "avoid": []
+      },
+      {
+        "id": "bleed-tq",
+        "title": "Tourniquet (arm or leg)",
+        "look": [
+          [
+            "Life-threatening bleeding from an arm or leg that direct pressure does not control.",
+            [
+              "FA24:9.1"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Call 911. A person with a tourniquet needs a hospital.",
+            [
+              "STB"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Place the tourniquet 2 to 3 inches above the wound. Not on a joint. Go above the joint if needed.",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "Pull the strap as tight as you can and fasten it.",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "Twist the rod (windlass) until the bleeding stops.",
+            [
+              "STB",
+              "FA24:9.1"
+            ]
+          ],
+          [
+            "Lock the rod so it cannot unwind.",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "Write down the time you put it on. Log it in Care Log.",
+            [
+              "STB"
+            ]
+          ],
+          [
+            "Expect it to hurt. Pain does not mean it is wrong.",
+            [
+              "STB"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "A commercial tourniquet works better than a homemade one. If you must improvise, use a band at least 2 inches wide, never a thin cord or wire.",
+            [
+              "FA24:9.1"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "airway",
+    "num": 5,
+    "part": "Life Threats",
+    "title": "Airway",
+    "lead": "Choking, overdose, or a person who is breathing but not awake.",
+    "cards": [
+      {
+        "id": "air-choke",
+        "title": "Choking adult or child (awake)",
+        "look": [
+          [
+            "Severe choking: the person cannot get the object out by coughing.",
+            [
+              "BLS25"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Have someone call 911.",
+            [
+              "BLS25"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Lean the person forward. Give up to 5 firm back blows between the shoulder blades with the heel of your hand.",
+            [
+              "BLS25"
+            ]
+          ],
+          [
+            "Then give up to 5 abdominal thrusts: stand behind, fist just above the belly button, pull in and up.",
+            [
+              "BLS25"
+            ]
+          ],
+          [
+            "Keep alternating 5 back blows and 5 abdominal thrusts until the object comes out or the person becomes unresponsive.",
+            [
+              "BLS25"
+            ]
+          ],
+          [
+            "If they become unresponsive: call 911 if not done, and start CPR if you are trained.",
+            [
+              "BLS25"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "Infants are different: alternate 5 back blows with 5 chest thrusts, not abdominal thrusts.",
+            [
+              "BLS25"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "air-recovery",
+        "title": "Breathing but not fully awake",
+        "look": [
+          [
+            "Decreased alertness from an illness (not an injury) and breathing normally.",
+            [
+              "FA24:5.1"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Call 911 for anyone who is not fully awake.",
+            [
+              "FA24:5.1"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Roll the person onto their side (recovery position) so the airway stays clear.",
+            [
+              "FA24:5.1"
+            ]
+          ],
+          [
+            "Stay with them and keep watching their breathing.",
+            [
+              "FA24:5.1"
+            ]
+          ],
+          [
+            "Protect them from heat or cold while you wait.",
+            [
+              "FA24:5.1"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "If you suspect a spine injury, keep them still unless you must move them for safety.",
+            [
+              "FA24:9.4"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "air-opioid",
+        "title": "Suspected opioid overdose",
+        "look": [
+          [
+            "Unresponsive and not breathing, or not breathing normally, with possible opioid use.",
+            [
+              "FA24:8.1"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Call 911 right away.",
+            [
+              "FA24:8.1"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Give naloxone if you have it. Nasal spray is sold without a prescription in the United States.",
+            [
+              "FA24:8.1"
+            ]
+          ],
+          [
+            "Start CPR (compressions and breaths) if you are trained.",
+            [
+              "FA24:8.1"
+            ]
+          ]
+        ],
+        "avoid": []
+      }
+    ]
+  },
+  {
+    "id": "chest",
+    "num": 6,
+    "part": "Life Threats",
+    "title": "Breathing and Chest Wounds",
+    "lead": "An open hole in the chest is an emergency. Watch breathing closely.",
+    "cards": [
+      {
+        "id": "chest-open",
+        "title": "Open chest wound",
+        "look": [
+          [
+            "A wound that goes into the chest, front, back or side.",
+            [
+              "FA24:9.2"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Call 911 immediately. This is a medical emergency.",
+            [
+              "FA24:9.2"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "You may leave the wound open to the air, cover it with a clean dressing that does not seal, or use a vented chest seal.",
+            [
+              "FA24:9.2"
+            ]
+          ],
+          [
+            "If there is heavy bleeding, control it with pressure.",
+            [
+              "FA24:9.1"
+            ]
+          ],
+          [
+            "If you placed any dressing and breathing gets worse, loosen it or take it off.",
+            [
+              "FA24:9.2"
+            ]
+          ],
+          [
+            "Keep watching breathing until responders arrive. Record breathing in Care Log.",
+            [
+              "FA24:9.2"
+            ]
+          ]
+        ],
+        "avoid": []
+      }
+    ]
+  },
+  {
+    "id": "shock",
+    "num": 7,
+    "part": "Life Threats",
+    "title": "Shock",
+    "lead": "Shock means the body is not getting enough blood flow. Position, warmth, and 911.",
+    "cards": [
+      {
+        "id": "shock-position",
+        "title": "Positioning for shock",
+        "look": [],
+        "call": [
+          [
+            "Call 911.",
+            [
+              "FA24:5.2"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "If the person is alert, lay them flat on their back.",
+            [
+              "FA24:5.2"
+            ]
+          ],
+          [
+            "If they may vomit, may block their airway, or you cannot watch them every moment, use the side (recovery) position.",
+            [
+              "FA24:5.2"
+            ]
+          ],
+          [
+            "If there is no injury, raising the feet 6 to 12 inches may help. Lower them again if it causes pain or makes them feel worse.",
+            [
+              "FA24:5.2"
+            ]
+          ],
+          [
+            "Keep them warm and off cold ground.",
+            [
+              "FA24:5.1"
+            ]
+          ],
+          [
+            "Treat the cause: stop any bleeding first.",
+            [
+              "FA24:9.1"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "Raise the feet only when there is no sign of injury.",
+            [
+              "FA24:5.2"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "head",
+    "num": 8,
+    "part": "Life Threats",
+    "title": "Head and Spine Injury",
+    "lead": "Most head bumps are minor. Know the danger signs that are not.",
+    "cards": [
+      {
+        "id": "head-danger",
+        "title": "Head injury danger signs",
+        "look": [
+          [
+            "One pupil larger than the other",
+            [
+              "CDC-TBI"
+            ]
+          ],
+          [
+            "Very drowsy or cannot be woken up",
+            [
+              "CDC-TBI"
+            ]
+          ],
+          [
+            "Headache that gets worse and does not go away",
+            [
+              "CDC-TBI"
+            ]
+          ],
+          [
+            "Repeated vomiting",
+            [
+              "CDC-TBI",
+              "FA24:9.5"
+            ]
+          ],
+          [
+            "Seizure, slurred speech, weakness or numbness",
+            [
+              "CDC-TBI",
+              "FA24:9.5"
+            ]
+          ],
+          [
+            "Confused, agitated, or does not recognize people or places",
+            [
+              "CDC-TBI"
+            ]
+          ],
+          [
+            "Any loss of consciousness",
+            [
+              "FA24:9.5"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Any danger sign: call 911 or go to the emergency department now.",
+            [
+              "CDC-TBI",
+              "FA24:9.5"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Stop the activity right away. No return to sport or work until a health professional has checked them.",
+            [
+              "FA24:9.5"
+            ]
+          ],
+          [
+            "Have someone stay with them and recheck often. Signs can appear hours later.",
+            [
+              "CDC-TBI"
+            ]
+          ]
+        ],
+        "avoid": []
+      },
+      {
+        "id": "head-spine",
+        "title": "Possible neck or back injury",
+        "look": [
+          [
+            "Fall, crash, or blow with neck or back pain, numbness, or weakness.",
+            [
+              "FA24:9.4"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Call 911.",
+            [
+              "FA24:9.4"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Keep the person still. Move them only if staying put is unsafe.",
+            [
+              "FA24:9.4"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "Do not force a rigid neck collar or a long board. First aid providers should not use them routinely.",
+            [
+              "FA24:9.4"
+            ]
+          ],
+          [
+            "For a penetrating wound (stab or gunshot), do not delay care to immobilize the spine.",
+            [
+              "FA24:9.4"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "burns",
+    "num": 9,
+    "part": "Environment and Poisoning",
+    "title": "Burns",
+    "lead": "Cool the burn fast with clean running water, then cover it loosely.",
+    "cards": [
+      {
+        "id": "burn-thermal",
+        "title": "Heat burns",
+        "look": [],
+        "call": [
+          [
+            "Signs of smoke inhalation (soot, hoarse voice, trouble breathing): call 911.",
+            [
+              "FA24:9.8"
+            ]
+          ],
+          [
+            "Deep burns, or blistered burns larger than the person's palm or on the face, hands, feet or genitals: get medical care promptly.",
+            [
+              "FA24:9.8"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Cool the burn right away, preferably with clean running water, for 5 to 20 minutes.",
+            [
+              "FA24:9.8"
+            ]
+          ],
+          [
+            "Take off rings, watches, belts and tight clothing near the burn quickly, before swelling.",
+            [
+              "FA24:9.8"
+            ]
+          ],
+          [
+            "Cover loosely with a clean cloth or a dry non-stick dressing.",
+            [
+              "FA24:9.8"
+            ]
+          ],
+          [
+            "Over-the-counter pain medicine is reasonable if the person can take it.",
+            [
+              "FA24:9.8"
+            ]
+          ],
+          [
+            "Small blistered burns cared for at home: petroleum jelly, honey or aloe under a non-stick dressing may help.",
+            [
+              "FA24:9.8"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "Watch young children for getting too cold while cooling.",
+            [
+              "FA24:9.8"
+            ]
+          ],
+          [
+            "No running water? For a small burn with unbroken skin, ice wrapped in cloth may be used. Never put ice directly on skin.",
+            [
+              "FA24:9.8"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "burn-chem",
+        "title": "Chemical on skin or in eye",
+        "look": [],
+        "call": [
+          [
+            "Trouble breathing, feeling sick all over, or a large exposure: call 911.",
+            [
+              "FA24:8.2"
+            ]
+          ],
+          [
+            "Call Poison Help, 1-800-222-1222, for advice on the specific chemical.",
+            [
+              "HRSA-PH",
+              "FA24:8.2"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Skin: brush off dry powder first, then rinse with running water for at least 15 minutes.",
+            [
+              "FA24:8.2"
+            ]
+          ],
+          [
+            "Remove contaminated clothing and jewelry.",
+            [
+              "FA24:8.2"
+            ]
+          ],
+          [
+            "Eye: rinse right away with lots of tap water for 15 minutes. Saline or eyewash is fine if it is right there.",
+            [
+              "FA24:8.3"
+            ]
+          ],
+          [
+            "Rinse so the runoff does not go into the other eye or onto other people.",
+            [
+              "FA24:8.3"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "Follow the product label or Poison Help if they give a chemical-specific instruction.",
+            [
+              "FA24:8.2"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "heatcold",
+    "num": 10,
+    "part": "Environment and Poisoning",
+    "title": "Heat and Cold",
+    "lead": "Power outages and storms make heat stroke and hypothermia common.",
+    "cards": [
+      {
+        "id": "heat-stroke",
+        "title": "Heat stroke and heat exhaustion",
+        "look": [
+          [
+            "Heat stroke: high body temperature (103°F or higher), hot red skin, confusion, passing out",
+            [
+              "CDC-HEAT"
+            ]
+          ],
+          [
+            "Heat exhaustion: heavy sweating, cold pale clammy skin, fast weak pulse, nausea, dizziness, weakness",
+            [
+              "CDC-HEAT"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Heat illness with confusion or any change in thinking is heat stroke: call 911.",
+            [
+              "FA24:7.9",
+              "CDC-HEAT"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Get the person out of the heat, remove extra clothing, and stop all exertion.",
+            [
+              "FA24:7.9"
+            ]
+          ],
+          [
+            "Heat stroke: cool fast. Immersing the body from the neck down in cool-to-cold water for up to 15 minutes, or until thinking clears, is the best option.",
+            [
+              "FA24:7.9"
+            ]
+          ],
+          [
+            "No tub? Use ice packs, a cold shower, wet cloths with a fan, or cooling vests.",
+            [
+              "FA24:7.9",
+              "CDC-HEAT"
+            ]
+          ],
+          [
+            "If awake and able to swallow, give cool drinks. A sports drink (4-9% sugar with salts) is a good choice if you have it.",
+            [
+              "FA24:7.9",
+              "FA24:7.10"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "Do not give drinks to someone who is confused, in shock, or cannot swallow safely.",
+            [
+              "FA24:7.10"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "cold-hypo",
+        "title": "Hypothermia",
+        "look": [
+          [
+            "Shivering, exhaustion, confusion, fumbling hands, slurred speech, drowsiness",
+            [
+              "CDC-COLD"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Not fully awake, or pale, blue or frozen skin: call 911 and rewarm with anything you have.",
+            [
+              "FA24:7.7"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Move them to a warm place and remove wet clothing.",
+            [
+              "FA24:7.7"
+            ]
+          ],
+          [
+            "Wrap in blankets. Add active heat (heat packs, warm air) if you have it, with a layer of cloth between heat and skin.",
+            [
+              "FA24:7.7"
+            ]
+          ],
+          [
+            "Can't move them? Insulate from the ground, cover head and neck, and add a wind barrier (plastic or foil) over a dry layer.",
+            [
+              "FA24:7.7"
+            ]
+          ],
+          [
+            "If awake and able to swallow, give high-calorie food or drinks.",
+            [
+              "FA24:7.7"
+            ]
+          ],
+          [
+            "Check heat sources often for burns.",
+            [
+              "FA24:7.7"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "Do not rub, massage, or put heat directly on the arms and legs.",
+            [
+              "FA24:7.7"
+            ]
+          ],
+          [
+            "No warm shower or bath for someone who is not fully awake.",
+            [
+              "FA24:7.7"
+            ]
+          ],
+          [
+            "Small hand or boot warmers are not enough on their own.",
+            [
+              "FA24:7.7"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "cold-frost",
+        "title": "Frostbite",
+        "look": [
+          [
+            "Red or painful skin first; then white or grayish-yellow, firm or waxy, numb skin",
+            [
+              "CDC-COLD"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Get prompt medical care for frostbite.",
+            [
+              "FA24:7.8",
+              "CDC-COLD"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Treat hypothermia first if present.",
+            [
+              "FA24:7.8"
+            ]
+          ],
+          [
+            "Remove rings and tight items from the area.",
+            [
+              "FA24:7.8"
+            ]
+          ],
+          [
+            "Rewarm in clean lukewarm water, 99-104°F (37-40°C), as soon as there is no risk of refreezing.",
+            [
+              "FA24:7.8"
+            ]
+          ],
+          [
+            "No warm water? Let it rewarm in warm air or against warm skin.",
+            [
+              "FA24:7.8"
+            ]
+          ],
+          [
+            "Wrap loosely in bulky clean dry dressings, with padding between fingers and toes.",
+            [
+              "FA24:7.8"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "Do not rewarm if it might freeze again.",
+            [
+              "FA24:7.8"
+            ]
+          ],
+          [
+            "Do not walk on frostbitten feet if you can avoid it. Do not rub the area.",
+            [
+              "FA24:7.8",
+              "CDC-COLD"
+            ]
+          ],
+          [
+            "Do not pop or cut blisters.",
+            [
+              "FA24:7.8"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "poison",
+    "num": 11,
+    "part": "Environment and Poisoning",
+    "title": "Poisoning",
+    "lead": "Carbon monoxide after storms, chemicals at home, and the wrong pills. Poison Help: 1-800-222-1222.",
+    "cards": [
+      {
+        "id": "poison-co",
+        "title": "Carbon monoxide (CO)",
+        "look": [
+          [
+            "Headache, dizziness, weakness, upset stomach, vomiting, chest pain, confusion. Often called 'flu-like'",
+            [
+              "CDC-CO"
+            ]
+          ],
+          [
+            "Several people in the same place sick at once, without fever",
+            [
+              "CDC-CO"
+            ]
+          ],
+          [
+            "A generator, grill, camp stove or car running indoors or near a window",
+            [
+              "CDC-CO"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Get to fresh air right away, then call Poison Help, 1-800-222-1222.",
+            [
+              "HRSA-PH"
+            ]
+          ],
+          [
+            "Anyone not fully awake or not breathing well: call 911.",
+            [
+              "HRSA-PH"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Move everyone, including pets, outside to fresh air.",
+            [
+              "CDC-CO"
+            ]
+          ],
+          [
+            "Anyone not fully awake: recovery position and call 911.",
+            [
+              "FA24:5.1"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "Never run a generator, grill, camp stove or charcoal burner inside a home, basement, garage or camper, or near an open window.",
+            [
+              "CDC-CO"
+            ]
+          ],
+          [
+            "Never heat a home with a gas oven.",
+            [
+              "CDC-CO"
+            ]
+          ],
+          [
+            "People who are asleep or drunk can die before they feel symptoms. Install battery CO alarms near sleeping areas.",
+            [
+              "CDC-CO"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "poison-swallow",
+        "title": "Swallowed medicine or chemical",
+        "look": [],
+        "call": [
+          [
+            "Collapsed, not breathing, or having a seizure: call 911.",
+            [
+              "HRSA-PH"
+            ]
+          ],
+          [
+            "Otherwise call Poison Help, 1-800-222-1222, even if there are no symptoms yet.",
+            [
+              "HRSA-PH"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Find the container and have it in hand when you call.",
+            [
+              "HRSA-PH"
+            ]
+          ],
+          [
+            "Follow the poison expert's instructions exactly. They will tell you if an ambulance is needed.",
+            [
+              "HRSA-PH"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "Do not try home first aid for a swallowed poison. Call the experts first and do what they say.",
+            [
+              "HRSA-PH"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bites",
+    "num": 12,
+    "part": "Environment and Poisoning",
+    "title": "Bites and Stings",
+    "lead": "Snakes, bees, ticks, spiders and scorpions. Most old remedies do harm.",
+    "cards": [
+      {
+        "id": "bite-snake",
+        "title": "Snakebite (North America)",
+        "look": [],
+        "call": [
+          [
+            "Call 911 for any bite from a venomous or possibly venomous snake.",
+            [
+              "FA24:7.4"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Keep the person calm and still. Keep the bitten limb still. Do not let this delay getting to care.",
+            [
+              "FA24:7.4"
+            ]
+          ],
+          [
+            "Remove rings, watches and tight items from the bitten limb.",
+            [
+              "FA24:7.4"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "No tourniquet.",
+            [
+              "FA24:7.4"
+            ]
+          ],
+          [
+            "No cutting or suction.",
+            [
+              "FA24:7.4"
+            ]
+          ],
+          [
+            "No ice.",
+            [
+              "FA24:7.4"
+            ]
+          ],
+          [
+            "No electric shock.",
+            [
+              "FA24:7.4"
+            ]
+          ],
+          [
+            "No tight pressure wrapping.",
+            [
+              "FA24:7.4"
+            ]
+          ]
+        ],
+        "log": "Note the time of the bite in Care Log."
+      },
+      {
+        "id": "bite-sting",
+        "title": "Bee, wasp and hornet stings",
+        "look": [
+          [
+            "Allergic reaction signs: trouble breathing, swelling of face or throat, hives all over, fainting",
+            [
+              "FA24:6.5"
+            ]
+          ]
+        ],
+        "call": [
+          [
+            "Any sign of a severe allergic reaction: call 911.",
+            [
+              "FA24:7.1",
+              "FA24:6.5"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Severe reaction: the person should use their epinephrine auto-injector. Help them if they cannot.",
+            [
+              "FA24:6.5"
+            ]
+          ],
+          [
+            "If there is no improvement and help is more than 5 to 10 minutes away, a second dose may be considered.",
+            [
+              "FA24:6.5"
+            ]
+          ],
+          [
+            "Remove a stinger left in the skin as soon as possible, by scraping or plucking.",
+            [
+              "FA24:7.1"
+            ]
+          ],
+          [
+            "Wash with soap and water. A cold pack can ease pain.",
+            [
+              "FA24:7.1"
+            ]
+          ],
+          [
+            "Over-the-counter antihistamine pills or hydrocortisone cream can ease itching.",
+            [
+              "FA24:7.1"
+            ]
+          ]
+        ],
+        "avoid": [
+          [
+            "A sting in the eye needs a medical check.",
+            [
+              "FA24:7.1"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "bite-tick",
+        "title": "Tick bite",
+        "look": [],
+        "call": [
+          [
+            "Where Lyme disease is common, see a health professional within 72 hours of removing a swollen (engorged) tick.",
+            [
+              "FA24:7.2"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Remove the tick as soon as possible.",
+            [
+              "FA24:7.2"
+            ]
+          ],
+          [
+            "Grasp the head as close to the skin as you can with fine tweezers or a tick tool. Pull straight up with steady, even pressure.",
+            [
+              "FA24:7.2"
+            ]
+          ]
+        ],
+        "avoid": []
+      },
+      {
+        "id": "bite-spider",
+        "title": "Spider bite or scorpion sting",
+        "look": [],
+        "call": [
+          [
+            "Trouble breathing, stiff muscles, dizziness or confusion: call 911.",
+            [
+              "FA24:7.6"
+            ]
+          ],
+          [
+            "Pain spreading or not controlled by OTC medicine, an open sore, or whole-body symptoms: get medical care.",
+            [
+              "FA24:7.6"
+            ]
+          ]
+        ],
+        "steps": [
+          [
+            "Scorpion sting pain: ice, OTC pain medicine, or lidocaine cream on unbroken skin can help.",
+            [
+              "FA24:7.6"
+            ]
+          ]
+        ],
+        "avoid": []
+      }
+    ]
+  }
+]
