@@ -1,5 +1,5 @@
 {
-  "appId": "com.hakoyallc.fieldmedicine",
+  "appId": "com.hakoya.fieldmedicine",
   "appName": "Field Medicine",
   "webDir": "www",
   "ios": { "contentInset": "never" },

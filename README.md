@@ -1,7 +1,7 @@
 # Field Medicine Handbook
 
 Offline, evidence-based first aid for adults when help is delayed.
-Publisher: HAKOYA LLC dba Auravyx Systems. App ID: `com.hakoyallc.fieldmedicine`.
+Publisher: HAKOYA LLC dba Auravyx Systems. App ID: `com.hakoya.fieldmedicine`.
 
 ## Layout
 - `content/` — chapters, sources, kit (the single source for the app and the companion book)
