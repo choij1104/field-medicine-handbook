@@ -88,7 +88,9 @@ Offline first aid for when help is delayed. Every step cited to its source.
 ---
 
 ## Assets (in this folder)
-- screenshots/01-home.png … 06-sources.png: 1290 × 2796, real app screens (App Store 6.9" accepted size; also used for Google Play phone screenshots)
+- screenshots/: 1290 × 2796 (Google Play phone)
+- shots-63/: 1206 × 2622 (App Store iPhone 6.3", uploaded)
+- shots-ipad13/: 2064 × 2752 (App Store iPad 13", uploaded); regenerate with tools/store_shots.py
 - appstore-icon-1024.png: App Store icon (no alpha)
 - play-icon-512.png: Google Play icon
 - play-feature-graphic-1024x500.png: Google Play feature graphic
