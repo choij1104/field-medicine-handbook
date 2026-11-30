@@ -1,14 +1,15 @@
 :root{
-  --paper:#f3eee3;--card:#fbf8f1;--ink:#1f2933;--muted:#5f6b76;--rule:#d9d1bf;
-  --signal:#c2410c;--signal-soft:#fde8dc;--go:#2f6b4f;--go-soft:#e2efe7;--warn:#9a6700;--warn-soft:#fbf0d0;
+  --paper:#ffffff;--card:#ffffff;--ink:#14231c;--muted:#5d6b63;--rule:#e2e6e3;
+  --signal:#ff6a13;--signal-soft:#fff1e8;--go:#2d6a4f;--go-soft:#e3f1e9;--warn:#a16207;--warn-soft:#fdf4dc;
+  --bar:#1e3a2f;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --serif:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --sans:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:"SF Mono",Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root{
-  --paper:#171a1d;--card:#20252a;--ink:#ece7dc;--muted:#a3aab1;--rule:#353c43;
-  --signal:#f97316;--signal-soft:#3a2414;--go:#6fc59a;--go-soft:#1c3328;--warn:#e7b84a;--warn-soft:#3a3016;}}
+  --paper:#0f1714;--card:#17221d;--ink:#e9efeb;--muted:#9aaba2;--rule:#26352d;
+  --signal:#ff7a2e;--signal-soft:#3a2214;--go:#5fbf8f;--go-soft:#173027;--warn:#e7b84a;--warn-soft:#3a3016;--bar:#0b1410;}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--sans);-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -16,7 +17,7 @@ button{cursor:pointer}
 a{color:inherit}
 .app{min-height:100vh;padding:calc(var(--safe-t) + 0px) 0 calc(var(--safe-b) + 78px)}
 /* top: call strip */
-.strip{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper);display:flex;gap:8px;padding:calc(var(--safe-t) + 8px) 14px 8px;align-items:center}
+.strip{position:sticky;top:0;z-index:20;background:var(--bar);color:#fff;display:flex;gap:8px;padding:calc(var(--safe-t) + 8px) 14px 8px;align-items:center}
 .strip .brand{font:600 15px/1.2 var(--serif);letter-spacing:.02em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .strip a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px}
 .strip .c911{background:var(--signal);color:#fff}
@@ -29,7 +30,7 @@ h2{font:700 21px/1.2 var(--serif);margin:0}
 .search{width:100%;min-height:48px;border:1.5px solid var(--rule);background:var(--card);border-radius:12px;padding:0 14px;margin:6px 0 16px}
 /* chapter index: numbered ledger, not tiles */
 .part{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
-.ledger{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.ledger{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--bar)}
 .ledger li{border-bottom:1px solid var(--rule)}
 .ledger button{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:baseline;width:100%;min-height:60px;padding:12px 2px;background:none;border:0;text-align:left}
 .ledger .n{font:700 22px var(--serif);color:var(--signal)}
@@ -38,7 +39,7 @@ h2{font:700 21px/1.2 var(--serif);margin:0}
 .ledger .arrow{color:var(--muted)}
 /* card */
 .back{min-height:44px;background:none;border:0;padding:0;color:var(--muted);font-weight:600}
-.cardx{background:var(--card);border:1px solid var(--rule);border-left:6px solid var(--signal);border-radius:4px 14px 14px 4px;padding:16px 16px 10px;margin:14px 0}
+.cardx{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--go);border-radius:14px;box-shadow:0 1px 3px rgba(20,35,28,.08);padding:16px 16px 10px;margin:14px 0}
 .cardhead{display:flex;gap:10px;align-items:flex-start}
 .cardhead h2{flex:1}
 .star{min-width:44px;min-height:44px;border:0;background:none;font-size:22px;color:var(--muted)}
@@ -62,7 +63,7 @@ ul.plain li{padding:3px 0}
 .btn.signal{background:var(--signal);border-color:var(--signal);color:#fff}
 .btn.small{min-height:44px;padding:0 12px;font-size:15px}
 /* tabs */
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:var(--safe-b)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:var(--safe-b)}
 nav.tabs button{min-height:62px;border:0;background:none;font:600 12px var(--sans);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav.tabs button svg{width:24px;height:24px}
 nav.tabs button.on{color:var(--signal)}

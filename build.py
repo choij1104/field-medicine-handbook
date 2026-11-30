@@ -9,7 +9,7 @@ import json, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 CHECKED = "2026-11-29"
 BANNED = [r"\bnamru\b", r"tccc-grade", r"namru-grade"]
 

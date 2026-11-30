@@ -1,11 +1,11 @@
 {
   "name": "field-medicine-handbook",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Field Medicine Handbook: offline, evidence-based first aid. HAKOYA LLC dba Auravyx Systems.",
   "scripts": {
     "build": "python3 build.py",
-    "assets": "capacitor-assets generate --iconBackgroundColor '#1f2933' --iconBackgroundColorDark '#1f2933' --splashBackgroundColor '#1f2933' --splashBackgroundColorDark '#1f2933'"
+    "assets": "capacitor-assets generate --iconBackgroundColor '#1e3a2f' --iconBackgroundColorDark '#1e3a2f' --splashBackgroundColor '#1e3a2f' --splashBackgroundColorDark '#1e3a2f'"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",
