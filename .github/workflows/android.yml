@@ -6,6 +6,8 @@ on:
         description: "versionCode (increase every upload)"
         required: true
         default: "1"
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -40,3 +42,9 @@ jobs:
         with:
           name: field-medicine-aab-${{ github.event.inputs.version_code }}
           path: android/app/build/outputs/bundle/release/app-release.aab
+      - name: Publish AAB to branch android-artifacts
+        run: |
+          mkdir -p "$RUNNER_TEMP/out" && cp android/app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/out/field-medicine-${{ github.event.inputs.version_code }}.aab"
+          cd "$RUNNER_TEMP/out" && git init -q && git checkout -q -b android-artifacts
+          git add . && git -c user.name=ci -c user.email=ci@localhost commit -q -m "AAB versionCode ${{ github.event.inputs.version_code }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" android-artifacts
