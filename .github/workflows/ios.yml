@@ -1,4 +1,5 @@
 name: iOS build (TestFlight)
+# Same signing approach as TOXCARD: unsigned archive, then automatic signing + upload with an App Store Connect API key.
 on:
   workflow_dispatch:
     inputs:
@@ -12,16 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: maxim-lobanov/setup-xcode@v1
-        with: { xcode-version: "26" }
+        with: { xcode-version: latest-stable }
       - run: xcodebuild -version
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Build web app
         run: python3 build.py
-      - name: Install Capacitor
-        run: npm install
-      - name: Add iOS platform
-        run: npx cap add ios && npm run assets -- --ios && npx cap sync ios
+      - name: Install Capacitor and add iOS
+        run: npm install && npx cap add ios && npm run assets -- --ios && npx cap sync ios
       - name: Privacy manifest, encryption flag, version
         run: |
           gem install xcodeproj --no-document
@@ -30,55 +29,59 @@ jobs:
           PL=ios/App/App/Info.plist
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" $PL || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" $PL
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Field Medicine" $PL
-          cd ios/App && agvtool new-version -all ${{ github.event.inputs.build_number }} && agvtool new-marketing-version $(node -p "require('../../package.json').version")
-      - name: Import signing certificate and profile
+          ls ios/App
+      - name: Write API key
         env:
-          P12: ${{ secrets.IOS_CERT_P12_BASE64 }}
-          P12_PW: ${{ secrets.IOS_CERT_PASSWORD }}
-          PROFILE: ${{ secrets.IOS_PROFILE_BASE64 }}
+          KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          KEY: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
         run: |
-          KC=$RUNNER_TEMP/build.keychain-db; KC_PW=$(uuidgen)
-          echo "$P12" | base64 -d > $RUNNER_TEMP/cert.p12
-          security create-keychain -p "$KC_PW" $KC
-          security set-keychain-settings -lut 21600 $KC
-          security unlock-keychain -p "$KC_PW" $KC
-          security import $RUNNER_TEMP/cert.p12 -P "$P12_PW" -A -t cert -f pkcs12 -k $KC
-          security set-key-partition-list -S apple-tool:,apple: -k "$KC_PW" $KC
-          security list-keychain -d user -s $KC
-          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
-          echo "$PROFILE" | base64 -d > ~/Library/MobileDevice/Provisioning\ Profiles/fmh.mobileprovision
-          echo "PROFILE_NAME=$(security cms -D -i ~/Library/MobileDevice/Provisioning\ Profiles/fmh.mobileprovision | plutil -extract Name raw -)" >> $GITHUB_ENV
-      - name: Archive
-        working-directory: ios/App
+          KEY_PATH="$RUNNER_TEMP/AuthKey_$KEY_ID.p8"; umask 077
+          printf '%s' "$KEY" | python3 -c '
+          import sys, re, base64, textwrap
+          raw = sys.stdin.read().replace("﻿", "")
+          body = re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", raw)
+          body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+          base64.b64decode(body, validate=True)
+          sys.stdout.write("-----BEGIN PRIVATE KEY-----\n" + "\n".join(textwrap.wrap(body, 64)) + "\n-----END PRIVATE KEY-----\n")
+          ' > "$KEY_PATH"
+          openssl pkey -in "$KEY_PATH" -noout 2>/dev/null || { echo "::error::API key does not parse"; exit 1; }
+      - name: Archive (unsigned)
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos \
-            -archivePath $RUNNER_TEMP/App.xcarchive archive \
-            CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }} \
-            PRODUCT_BUNDLE_IDENTIFIER=com.hakoyallc.fieldmedicine \
-            CODE_SIGN_IDENTITY="Apple Distribution" PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME"
-      - name: Export IPA
+          if [ -d ios/App/App.xcworkspace ]; then SRC="-workspace ios/App/App.xcworkspace"; else SRC="-project ios/App/App.xcodeproj"; fi
+          xcodebuild archive $SRC -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM" PRODUCT_BUNDLE_IDENTIFIER=com.hakoyallc.fieldmedicine \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            MARKETING_VERSION="$(node -p "require('./package.json').version")" \
+            CURRENT_PROJECT_VERSION="${{ inputs.build_number }}" \
+            | tee "$RUNNER_TEMP/archive.log" | grep -E '^(\*\*|error:)' || true
+          test -d "$RUNNER_TEMP/App.xcarchive" || { tail -80 "$RUNNER_TEMP/archive.log"; exit 1; }
+      - name: Sign and upload to App Store Connect
+        env:
+          KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          ISSUER: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          cat > $RUNNER_TEMP/export.plist <<PLIST
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
-            <key>teamID</key><string>${{ secrets.APPLE_TEAM_ID }}</string>
-            <key>signingStyle</key><string>manual</string>
-            <key>provisioningProfiles</key><dict><key>com.hakoyallc.fieldmedicine</key><string>$PROFILE_NAME</string></dict>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PLIST
-          xcodebuild -exportArchive -archivePath $RUNNER_TEMP/App.xcarchive -exportOptionsPlist $RUNNER_TEMP/export.plist -exportPath $RUNNER_TEMP/out
-      - name: Upload to TestFlight
-        env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: |
-          mkdir -p ~/.appstoreconnect/private_keys
-          echo "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8
-          xcrun altool --upload-app -f $RUNNER_TEMP/out/*.ipa -t ios --apiKey $ASC_KEY_ID --apiIssuer $ASC_ISSUER_ID
-      - uses: actions/upload-artifact@v4
-        with:
-          name: field-medicine-ipa-${{ github.event.inputs.build_number }}
-          path: ${{ runner.temp }}/out/*.ipa
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey_$KEY_ID.p8" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+          echo "Uploaded Field Medicine ${{ inputs.build_number }} to App Store Connect." >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove API key
+        if: always()
+        run: rm -f "$RUNNER_TEMP"/AuthKey_*.p8
